@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wakulla County Florida Live Bait Shops</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #searchInput:focus {
+            border-color: #764ba2;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        .shop-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .shop-name {
+            color: #667eea;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .shop-info {
+            color: #555;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: start;
+        }
+        
+        .shop-info strong {
+            min-width: 80px;
+            color: #333;
+        }
+        
+        .shop-info a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .shop-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+        
+        .location-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .shops-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎣 Wakulla County Live Bait Shops</h1>
+            <p class="subtitle">Your guide to bait shops in Crawfordville & Panacea</p>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by name, location, or services...">
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Shops</button>
+            <button class="filter-btn" data-filter="Crawfordville">Crawfordville</button>
+            <button class="filter-btn" data-filter="Panacea">Panacea</button>
+        </div>
+        
+        <div class="shops-grid" id="shopsGrid"></div>
+    </div>
+
+    <script>
+        const shops = [
+            {
+                name: "Jerry's Bait & Tackle",
+                address: "664 Woodville Hwy, Crawfordville, FL 32327",
+                phone: "(850) 421-3248",
+                city: "Crawfordville",
+                services: ["Live Bait", "Tackle", "Fishing Supplies"],
+                pricing: "Call for current prices",
+                websites: ["naturalnorthflorida.com", "saltwaternow.com"]
+            },
+            {
+                name: "AMS Marine Supply",
+                address: "3026 Coastal Hwy, Crawfordville, FL 32327",
+                phone: "(850) 926-3114",
+                city: "Crawfordville",
+                services: ["Live Bait", "Marine Supplies", "Fishing Gear"],
+                pricing: "Call for current prices",
+                websites: ["naturalnorthflorida.com"]
+            },
+            {
+                name: "RMS Marine Supply",
+                address: "3026 Coastal Highway, Crawfordville, FL 32327",
+                phone: "(850) 926-3114",
+                city: "Crawfordville",
+                services: ["Live Bait", "Marine Supplies", "Tackle"],
+                pricing: "Call for current prices",
+                websites: ["rmsmarinesupply.com"]
+            },
+            {
+                name: "Crum's Bait & Tackle / Crum's Mini Mall",
+                address: "1321 Coastal Hwy #98, Panacea, FL 32346",
+                phone: "(850) 984-5501",
+                city: "Panacea",
+                services: ["Live Bait", "Tackle", "Mini Mall"],
+                pricing: "Call for current prices",
+                websites: ["crumsminimall.com", "crumstackle.com"]
+            },
+            {
+                name: "Mineral Springs Seafood & Bait",
+                address: "1612 Coastal Hwy, Panacea, FL 32346",
+                phone: "(850) 984-2248",
+                city: "Panacea",
+                services: ["Live Bait", "Fresh Seafood", "Fishing Supplies"],
+                pricing: "Call for current prices",
+                websites: []
+            },
+            {
+                name: "Rocky's (Wakulla)",
+                address: "3192 Coastal Highway, Crawfordville, FL",
+                phone: "Call for info",
+                city: "Crawfordville",
+                services: ["Live Bait", "Frozen Bait", "Fishing Gear", "Campground"],
+                pricing: "Call for current prices",
+                websites: ["rockyscampground.com"]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderShops(filteredShops) {
+            const grid = document.getElementById('shopsGrid');
+            grid.innerHTML = '';
+            
+            filteredShops.forEach(shop => {
+                const card = document.createElement('div');
+                card.className = 'shop-card';
+                
+                let websiteLinks = '';
+                if (shop.websites && shop.websites.length > 0) {
+                    websiteLinks = `<div class="shop-info">
+                        <strong>Website:</strong>
+                        <span>${shop.websites.map(site => `<a href="https://${site}" target="_blank">${site}</a>`).join(', ')}</span>
+                    </div>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="shop-name">
+                        ${shop.name}
+                        <span class="location-badge">${shop.city}</span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Address:</strong>
+                        <span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.address)}" target="_blank">${shop.address}</a></span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Phone:</strong>
+                        <span><a href="tel:${shop.phone.replace(/[^0-9]/g, '')}">${shop.phone}</a></span>
+                    </div>
+                    ${websiteLinks}
+                    <div class="shop-info">
+                        <strong>Pricing:</strong>
+                        <span style="color: #764ba2; font-style: italic;">${shop.pricing}</span>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        ${shop.services.map(service => `<span class="tag">${service}</span>`).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterShops() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = shops;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(shop => shop.city === currentFilter);
+            }
+
+            if (searchTerm) {
+                filtered = filtered.filter(shop => 
+                    shop.name.toLowerCase().includes(searchTerm) ||
+                    shop.address.toLowerCase().includes(searchTerm) ||
+                    shop.city.toLowerCase().includes(searchTerm) ||
+                    shop.services.some(service => service.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            renderShops(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterShops);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                filterShops();
+            });
+        });
+
+        renderShops(shops);
+    </script>
+</body>
+</html>
